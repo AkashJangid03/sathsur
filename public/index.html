@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Sath Sur Sath Sun</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#121212;--hi:#242424;--text:#fff;--soft:#a7a7a7;--acc:#ff4f81}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 Figtree,system-ui,sans-serif}
+button,input{font:inherit;color:inherit;border:0;background:var(--hi);border-radius:2rem;padding:.55rem .9rem;min-width:0}
+button{cursor:pointer;font-weight:600}button:focus-visible,input:focus-visible{outline:2px solid var(--acc)}
+.fill{background:var(--text);color:#000}.soft,small{color:var(--soft)}h2{font-size:1.35rem;margin:1.2rem 0 .7rem}h3{margin:.2rem 0 .6rem}
+#home0{max-width:22rem;margin:12vh auto;padding:0 1rem;display:grid;gap:.7rem;text-align:center}#home0 h1{font-size:2.3rem;margin:0;line-height:1.15}
+.row{display:flex;gap:.5rem;align-items:center}
+#app{height:100dvh;display:flex;flex-direction:column}
+header{display:flex;gap:.5rem;align-items:center;padding:.5rem}header b{color:var(--acc);font-size:1.05rem;white-space:nowrap}
+#form{flex:1;display:flex}#q{width:100%}
+#body{flex:1;min-height:0;overflow-y:auto;padding:0 .5rem}
+.panel{background:var(--panel);border-radius:.6rem;padding:.8rem;min-width:0;margin-bottom:.5rem}
+#side{display:contents}#video{order:-1;padding-bottom:.4rem}
+#body{display:flex;flex-direction:column}#body>*,#side>*{flex-shrink:0}
+#art{display:block;margin:auto;width:min(100%,15rem);aspect-ratio:1;object-fit:cover;border-radius:.6rem}
+.shelf{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.4rem}
+.card{flex:0 0 9rem;background:none;border-radius:.4rem;padding:0;text-align:left;scroll-snap-align:start}
+.card .art{width:9rem;height:9rem;border-radius:.4rem;object-fit:cover;display:flex;align-items:flex-end;padding:.6rem;font-size:1.5rem;font-weight:800;line-height:1.1}
+.card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.4rem}
+.song{display:flex;gap:.6rem;align-items:center;padding:.35rem;border-radius:.4rem}.song:hover{background:var(--hi)}
+.song img{width:2.8rem;height:2.8rem;object-fit:cover;border-radius:.3rem}
+.song .name{flex:1;min-width:0;background:none;padding:0;border-radius:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song .name small{display:block}.song.on .name{color:var(--acc)}.song button:not(.name){font-size:.75rem;padding:.25rem .6rem}
+#lib button.item{display:block;width:100%;text-align:left;background:none;border-radius:.4rem}#lib button.item:hover{background:var(--hi)}
+#msgs{height:40vh;overflow-y:auto;display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem}
+.m{background:var(--hi);border-radius:.8rem;padding:.4rem .7rem;align-self:flex-start;max-width:85%;overflow-wrap:anywhere}.m.me{align-self:flex-end;background:#8b2948}.m small{display:block;font-size:.7rem}
+#bar{background:var(--bg);padding:.3rem .6rem;display:grid;gap:.1rem}
+#now{display:flex;gap:.5rem;align-items:center;min-width:0}#now>div{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#title{font-weight:700}
+.ctl{display:flex;justify-content:center;align-items:center;gap:.6rem}
+.ic{background:none;padding:.4rem;display:grid;place-items:center;color:var(--soft)}.ic svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.on{color:var(--acc)}#like.on svg{fill:currentColor}#play{background:#fff;color:#000;border-radius:50%;width:2.6rem;height:2.6rem}
+input[type=range]{width:100%;padding:0;background:none;accent-color:var(--acc)}
+.seekrow{display:flex;gap:.5rem;align-items:center;font-size:.75rem;color:var(--soft)}#volbox{display:none}
+nav{display:flex;padding:.2rem .3rem calc(.3rem + env(safe-area-inset-bottom))}nav button{flex:1;background:none;color:var(--soft)}nav button.sel{color:var(--text)}
+.pop{position:fixed;bottom:9rem;font-size:3rem;pointer-events:none;animation:up 2s ease-out forwards;z-index:9}@keyframes up{to{transform:translateY(-50vh);opacity:0}}
+@media(max-width:899px){body:not([data-view=home]) #home,body:not([data-view=search]) #search,body:not([data-view=queue]) #queue,body:not([data-view=chat]) #chat,body:not([data-view=lib]) #lib,body:not([data-view=lib]) #add,body:not([data-view=home]):not([data-view=queue]) #video{display:none}}
+@media(min-width:900px){#body{display:grid;grid-template-columns:15rem minmax(0,1fr) 22rem;grid-template-rows:minmax(0,1fr);gap:.5rem;overflow:hidden}
+#lib,#main,#side{overflow-y:auto;min-height:0}#side{display:block;order:0}#main{background:var(--panel);border-radius:.6rem;padding:0 1rem}
+#lib{grid-column:1;grid-row:1}#main{grid-column:2;grid-row:1}#side{grid-column:3;grid-row:1}
+#search,body[data-view=search] #home,#chat,body[data-view=chat] #queue{display:none}body[data-view=search] #search,body[data-view=chat] #chat{display:block}
+#form{max-width:30rem;margin:auto}#bar{grid-template-columns:22rem 1fr 14rem;align-items:center}#volbox{display:flex;gap:.5rem;align-items:center}nav{justify-content:flex-end}nav button{flex:0 0 auto}nav .m-only{display:none}}
+</style></head><body data-view="home">
+<section id="home0"><h1>Sath Sur<br><small>Sath Sun</small></h1>
+<input id="name" placeholder="Tumhara naam" maxlength="20">
+<button class="fill" id="enter" hidden>Room mein aao</button><button class="fill" id="create">Naya room banao</button>
+<div class="row"><input id="code" placeholder="Room code" maxlength="6" style="flex:1"><button id="join">Join</button></div></section>
+<div id="app" hidden>
+<header><b>Sath Sur</b><button id="homebtn">Home</button><form id="form"><input id="q" type="search" placeholder="Apne gaane dhoondo"></form><button class="fill" id="invite">Invite</button></header>
+<div id="body">
+<aside id="lib" class="panel"><h3>Hamari library</h3><div id="libmenu"></div><h3>Liked songs</h3><div id="likes"></div></aside>
+<main id="main"><section id="home"></section><section id="search"><h2 id="shead">Search</h2><div id="results"></div></section></main>
+<div id="side"><div id="video"><img id="art" alt=""><audio id="audio" preload="auto"></audio></div>
+<section id="add" class="panel"><h3>Gaane jodo</h3><input id="plist" placeholder="Playlist ka naam (jaise 90s)" style="width:100%"><input id="files" type="file" accept="audio/*" multiple style="width:100%;margin-top:.5rem"><small id="upmsg"></small></section>
+<section id="queue" class="panel"><h3>Aage kya</h3><div id="qlist" class="soft">Koi gaana chuno.</div></section>
+<section id="chat" class="panel"><h3>Room chat</h3><div id="msgs"></div><div class="row" id="react"></div><form class="row" id="say"><input id="text" placeholder="Message likho" maxlength="300" style="flex:1"><button class="fill">Send</button></form></section></div>
+</div>
+<footer id="bar">
+<div id="now"><div><span id="title">Kuch chalao</span><br><small id="artist"></small></div><button class="ic" id="like" aria-label="Like"></button></div>
+<div><div class="ctl"><button class="ic" id="shuffle" aria-label="Shuffle"></button><button class="ic" id="prev" aria-label="Previous"></button><button class="ic" id="play" aria-label="Play or pause"></button><button class="ic" id="next" aria-label="Next"></button><button class="ic" id="repeat" aria-label="Repeat"></button></div>
+<div class="seekrow"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"><span id="time">0:00</span></div></div>
+<div id="volbox"><small>Volume</small><input type="range" id="vol" value="100" aria-label="Volume"></div>
+<small id="sync"></small><small id="who" role="status">Connecting…</small></footer>
+<nav id="nav"></nav></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const svg=p=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
+const PLAY=svg('<path d="M7 4l13 8-13 8z" fill="currentColor"/>'),PAUSE=svg('<path d="M8 5v14M16 5v14"/>');
+$('prev').innerHTML=svg('<path d="M19 5L9 12l10 7zM5 5v14"/>');$('next').innerHTML=svg('<path d="M5 5l10 7-10 7zM19 5v14"/>');
+$('shuffle').innerHTML=svg('<path d="M3 6h4l10 12h4M3 18h4L17 6h4M18 3l3 3-3 3M18 15l3 3-3 3"/>');
+$('repeat').innerHTML=svg('<path d="M4 11V9a3 3 0 013-3h13l-3-3M20 13v2a3 3 0 01-3 3H4l3 3"/>');
+$('like').innerHTML=svg('<path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0112 6a4.5 4.5 0 019 2.5C21 14.5 12 20 12 20z"/>');
+$('play').innerHTML=PLAY;
+let room,ws,player,ready=false,S={list:[],i:0,rev:0},likes=[],loaded='',timer,offset=0,myName='';
+const cur=()=>S.list[S.i],now=()=>Date.now()+offset,hash=()=>new URLSearchParams(location.hash.slice(1)).get('room');
+const decode=t=>new DOMParser().parseFromString(t,'text/html').body.textContent;
+const send=m=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(m));else $('sync').textContent='Connect ho raha hai, dobara tap karo'};
+$('name').value=store.get('name');
+const saved=hash()||store.get('room');
+if(saved){$('enter').hidden=false;if(!hash())$('enter').textContent='Apne room '+saved+' mein jao';$('enter').onclick=()=>go(saved)}
+$('create').onclick=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';go([...crypto.getRandomValues(new Uint8Array(6))].map(n=>a[n%32]).join(''))};
+$('join').onclick=()=>{const c=$('code').value.trim().toUpperCase();if(c.length===6)go(c)};
+function go(code){room=code;myName=$('name').value.trim()||'Guest';store.set('name',$('name').value.trim());store.set('room',code);
+try{likes=JSON.parse(store.get('likes:'+code)||'[]')}catch(e){likes=[]}
+location.hash='room='+code;$('home0').hidden=true;$('app').hidden=false;drawLikes();connect();
+ready=true;refresh()}
+function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/?room='+room);
+ws.onopen=()=>send({type:'join',name:myName,likes});
+ws.onclose=()=>{$('who').textContent='Reconnecting…';setTimeout(connect,2000)};
+ws.onmessage=e=>{const d=JSON.parse(e.data);
+if(d.type==='people')$('who').textContent=d.names.length>1?d.names.join(' & '):'Partner ka wait hai';
+if(d.type==='state'||d.type==='queue'){offset=d.now-Date.now();S=d;drawQueue();$('repeat').classList.toggle('on',d.repeat);if(d.type==='state')apply()}
+if(d.type==='likes'){if(d.likes.length||!likes.length||ws.synced){likes=d.likes;store.set('likes:'+room,JSON.stringify(likes));drawLikes()}ws.synced=true}
+if(d.type==='history'){$('msgs').replaceChildren();d.chat.forEach(bubble)}
+if(d.type==='chat'){bubble(d);if(document.body.dataset.view!=='chat'&&d.name!==myName)tabs.chat.textContent='Chat •'}
+if(d.type==='added')refresh();
+if(d.type==='react'){const p=el('div','pop',d.emoji);p.style.left=10+Math.random()*75+'%';document.body.append(p);setTimeout(()=>p.remove(),2000)}}}
+function bubble(m){const b=el('div','m'+(m.name===myName?' me':''));b.append(el('small','',m.name+' · '+new Date(m.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})),el('span','',m.text));$('msgs').append(b);$('msgs').scrollTop=1e6}
+const au=$('audio'),src=id=>'/audio?room='+room+'&id='+id;
+let seekTo_=0;
+const load_=(id,t)=>{seekTo_=t;au.src=src(id)};
+const start_=()=>au.play().catch(()=>{$('sync').textContent='Join karne ke liye Play dabao'});
+player={cueVideoById:load_,loadVideoById:(id,t)=>{load_(id,t);start_()},playVideo:start_,pauseVideo:()=>au.pause(),
+seekTo:t=>{if(au.readyState)au.currentTime=t;else seekTo_=t},getCurrentTime:()=>au.currentTime,getDuration:()=>au.duration||0,
+getPlayerState:()=>au.ended?0:au.paused?2:1,setVolume:v=>au.volume=v/100};
+au.onloadedmetadata=()=>{au.currentTime=S.playing?Math.max(0,target()):seekTo_};
+au.onended=()=>{const n=S.list[S.i+1];send({type:'next',auto:true,rev:S.rev});
+// start the next file straight away, so a locked phone does not wait for the server
+if(n&&!S.repeat){loaded=n.v;seekTo_=0;au.src=src(n.v);start_()}};
+au.onerror=()=>{if(au.getAttribute('src'))$('sync').textContent='Yeh file nahi chali'};
+const target=()=>S.playing?Math.max(0,S.pos+(now()-S.at)/1000):S.pos;
+function apply(){const s=cur();if(!s)return;remember(s);$('title').textContent=decode(s.t);$('artist').textContent=decode(s.a||'');$('play').innerHTML=S.playing?PAUSE:PLAY;drawLikes();showArt(s);
+if(!ready)return;clearTimeout(timer);$('sync').textContent=S.playing?'Saath mein chal raha hai':'Paused';
+const wait=S.playing?S.at-now():0,fresh=loaded!==s.v;loaded=s.v;
+if(wait>0||!S.playing){if(fresh)player.cueVideoById(s.v,S.pos);else{player.pauseVideo();player.seekTo(S.pos,true)}if(wait>0)timer=setTimeout(apply,wait);return}
+if(fresh||[0,5,-1].includes(player.getPlayerState()))player.loadVideoById(s.v,target());else{player.seekTo(target(),true);player.playVideo()}}
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+setInterval(()=>{if(!ready||!cur())return;const d=player.getDuration()||0,p=player.getCurrentTime()||0;
+$('time').textContent=fmt(p)+' / '+fmt(d);if(d&&document.activeElement!==$('seek'))$('seek').value=p/d*1000;
+if(S.playing&&player.getPlayerState()===1&&Math.abs(p-target())>1.2&&target()<d)player.seekTo(target(),true)},1000);
+const colorArt=t=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="hsl('+[...t].reduce((a,c)=>a+c.charCodeAt(0),0)%360+',55%,35%)"/><circle cx="150" cy="150" r="80" fill="none" stroke="white" stroke-width="10"/><circle cx="150" cy="150" r="14" fill="white"/></svg>');
+let lib=[];const coverOf=s=>(lib.find(x=>x.v===s.v)||{}).cover||colorArt(s.t);
+function showArt(s){$('art').src=coverOf(s);if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.t,artist:s.a||'Sath Sur',artwork:[{src:coverOf(s),sizes:'300x300'}]})}
+if('mediaSession' in navigator)Object.entries({play:()=>{au.play();send({type:'control',playing:true,pos:au.currentTime})},pause:()=>{au.pause();send({type:'control',playing:false,pos:au.currentTime})},previoustrack:()=>send({type:'prev'}),nexttrack:()=>send({type:'next'}),seekto:d=>send({type:'control',playing:S.playing,pos:d.seekTime})}).forEach(([k,f])=>{try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&room)apply()});
+$('play').onclick=()=>{if(!ready||!cur())return;if(S.playing&&player.getPlayerState()!==1)return apply();send({type:'control',playing:!S.playing,pos:player.getCurrentTime()||0})};
+$('prev').onclick=()=>{if(ready&&cur())send(player.getCurrentTime()>4?{type:'control',playing:true,pos:0}:{type:'prev'})};
+$('next').onclick=()=>send({type:'next'});$('shuffle').onclick=()=>send({type:'shuffle'});$('repeat').onclick=()=>send({type:'repeat'});
+$('like').onclick=()=>cur()&&send({type:'like',song:cur()});
+$('seek').onchange=e=>ready&&cur()&&send({type:'control',playing:S.playing,pos:e.target.value/1000*player.getDuration()});
+$('vol').oninput=e=>ready&&player.setVolume(+e.target.value);
+function row(s,on,click,btns){const d=el('div','song'+(on?' on':'')),img=new Image(),n=el('button','name',decode(s.t));img.src=coverOf(s);img.alt='';n.append(el('small','',decode(s.a||'')));n.onclick=click;d.append(img,n);
+btns.forEach(([t,f])=>{const b=el('button','',t);b.onclick=e=>{f();if(t!=='Hatao')e.target.textContent='Done'};d.append(b)});return d}
+function drawQueue(){if(!S.list.length)return;$('qlist').className='';$('qlist').replaceChildren(...S.list.slice(S.i,S.i+8).map((s,k)=>row(s,!k,()=>send({type:'jump',i:S.i+k}),k?[['Hatao',()=>send({type:'remove',i:S.i+k})]]:[])))}
+function drawLikes(){$('like').classList.toggle('on',!!cur()&&likes.some(s=>s.v===cur().v));
+$('likes').replaceChildren(...likes.map((s,i)=>row(s,false,()=>send({type:'load',list:likes.slice(0,50),i}),[['Queue',()=>send({type:'add',song:s})]])));
+if(!likes.length)$('likes').append(el('p','soft','Gaana sunte waqt dil dabao, woh yahan save hoga.'));else{const b=el('button','','Shuffle play');b.onclick=()=>send({type:'load',list:mix(likes).slice(0,50)});$('likes').prepend(b)}}
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+async function fetchSongs(q){const r=await fetch('/search?q='+encodeURIComponent(q)),j=await r.json();if(!r.ok)throw new Error(j.error);return j}
+const view=v=>{document.body.dataset.view=v;Object.entries(tabs).forEach(([k,b])=>b.classList.toggle('sel',k===v));if(v==='chat')tabs.chat.textContent='Chat'};
+function card(label,art,click){const b=el('button','card');b.append(art,el('span','',label));b.onclick=click;return b}
+const thumb=s=>{const i=new Image();i.className='art';i.src=coverOf(s);i.alt='';return i};
+function shelf(title){const h=el('h2','',title),d=el('div','shelf'),w=el('div');w.append(h,d);$('home').append(w);return d}
+let recents=[];try{recents=JSON.parse(store.get('recent')||'[]')}catch(e){}
+const songCard=(s,list,i)=>card(decode(s.t),thumb(s),()=>send({type:'load',list,i,source:decode(s.a||'')}));
+const mine_=shelf('Hamari playlists'),recentRow=shelf('Haal mein suna'),newRow=shelf('Naye jode gaye');
+function drawRecents(){recentRow.parentNode.hidden=!recents.length;recentRow.replaceChildren(...recents.map((s,i)=>songCard(s,recents,i)))}
+function remember(s){if(recents[0]&&recents[0].v===s.v)return;recents=[s,...recents.filter(x=>x.v!==s.v)].slice(0,12);store.set('recent:'+room,JSON.stringify(recents));drawRecents()}
+const playlist=items=>send({type:'load',list:mix(items).slice(0,50)});
+async function refresh(){try{recents=JSON.parse(store.get('recent:'+room)||'[]')}catch(e){}
+const r=await fetch('/songs?room='+room),j=await r.json();if(!r.ok){newRow.textContent=j.error;return}lib=j;
+drawRecents();newRow.replaceChildren(...lib.slice(0,14).map((s,i)=>songCard(s,lib.slice(0,50),i)));
+if(!lib.length)newRow.textContent='Abhi koi gaana nahi. Library mein jaakar apni files jodo.';
+const names=[...new Set(lib.map(s=>s.a))];$('libmenu').replaceChildren();mine_.replaceChildren();
+names.forEach(n=>{const items=lib.filter(s=>s.a===n),b=el('button','item',n+' ('+items.length+')');b.onclick=()=>playlist(items);$('libmenu').append(b);mine_.append(card(n,thumb(items[0]),()=>playlist(items)))});
+if(cur()){showArt(cur());drawQueue()}}
+async function cover(file,id){if(!window.jsmediatags)return;const pic=await new Promise(ok=>jsmediatags.read(file,{onSuccess:t=>ok(t.tags.picture),onError:()=>ok()}));if(!pic)return;
+const img=await createImageBitmap(new Blob([new Uint8Array(pic.data)],{type:pic.format})),c=el('canvas');c.width=c.height=300;c.getContext('2d').drawImage(img,0,0,300,300);
+await fetch('/cover?room='+room+'&id='+id,{method:'POST',body:c.toDataURL('image/jpeg',.8)})}
+$('files').onchange=async e=>{const files=[...e.target.files];let n=0;for(const f of files){$('upmsg').textContent='Upload ho raha hai '+(++n)+'/'+files.length;
+const name=f.name.replace(/\.[^.]+$/,''),r=await fetch('/upload?'+new URLSearchParams({room,name,list:$('plist').value.trim()}),{method:'POST',headers:{'content-type':f.type||'audio/mpeg'},body:f}),j=await r.json();
+if(!r.ok){$('upmsg').textContent=j.error;return}await cover(f,j.id).catch(()=>{})}
+$('upmsg').textContent='Ho gaya';e.target.value='';await refresh();send({type:'added'})};
+$('form').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim().toLowerCase();if(!q)return;$('q').blur();view('search');$('shead').textContent='“'+q+'”';
+const hits=lib.filter(s=>(s.t+' '+s.a).toLowerCase().includes(q)).slice(0,8),done_=()=>{$('q').value='';$('results').textContent='';view('home')};
+$('results').replaceChildren(...hits.map(s=>row(s,false,()=>{send({type:'load',list:[s]});done_()},[['+ Queue',()=>send({type:'add',song:s})]])));
+if(!hits.length)$('results').textContent='Yeh gaana library mein nahi hai.'};
+$('homebtn').onclick=()=>{$('q').value='';view('home')};
+['❤️','🔥','😘','🎉','🎵'].forEach(x=>{const b=el('button','',x);b.type='button';b.onclick=()=>send({type:'react',emoji:x});$('react').append(b)});
+$('say').onsubmit=e=>{e.preventDefault();const t=$('text').value.trim();if(t&&ws.readyState===1){send({type:'chat',text:t});$('text').value=''}};
+const tabs={};[['home','Home'],['queue','Queue'],['chat','Chat'],['lib','Library']].forEach(([id,n])=>{const b=el('button',id==='home'||id==='lib'?'m-only':'',n);tabs[id]=b;
+b.onclick=()=>{view(id);if(innerWidth<900)$('body').scrollTop=0};$('nav').append(b)});view('home');
+$('invite').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('invite').textContent='Link copied'}catch(e){prompt('Yeh link copy karo',location.href)}};
+</script></body></html>
